@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>YourName — Web Designer & Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:    #0c0c0d;
+  --bg1:   #111113;
+  --bg2:   #161618;
+  --line:  rgba(255,255,255,0.07);
+  --line2: rgba(255,255,255,0.12);
+  --text:  #e8e8e6;
+  --text2: #888884;
+  --text3: #555552;
+  --dot:   #c8f542;
+  --dot-dim: rgba(200,245,66,0.12);
+  --sans:  'Geist', sans-serif;
+  --serif: 'Instrument Serif', serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.6;overflow-x:hidden;cursor:none;}
+
+/* noise */
+body::before{content:'';position:fixed;inset:0;z-index:1000;pointer-events:none;opacity:.022;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+
+/* cursor */
+#cur{width:7px;height:7px;background:var(--dot);border-radius:50%;position:fixed;z-index:9999;pointer-events:none;transform:translate(-50%,-50%);transition:width .2s,height .2s,background .2s;}
+#cur.big{width:28px;height:28px;background:transparent;border:1px solid var(--line2);}
+
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;height:56px;display:flex;align-items:center;padding:0 48px;border-bottom:1px solid transparent;transition:border-color .4s,background .4s;}
+nav.stuck{border-color:var(--line);background:rgba(12,12,13,0.9);backdrop-filter:blur(16px);}
+.nav-logo{font-family:var(--serif);font-size:1.1rem;color:var(--text);flex:1;}
+.nav-logo span{color:var(--dot);}
+.nav-links{display:flex;gap:36px;list-style:none;}
+.nav-links a{font-size:.74rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--text2);text-decoration:none;transition:color .2s;}
+.nav-links a:hover{color:var(--text);}
+.nav-hire{margin-left:36px;font-size:.74rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--bg);background:var(--text);padding:.44rem 1.2rem;border-radius:2px;text-decoration:none;transition:background .2s;}
+.nav-hire:hover{background:var(--dot);}
+.ham{display:none;flex-direction:column;gap:5px;cursor:none;padding:4px;}
+.ham span{width:22px;height:1.5px;background:var(--text);border-radius:1px;transition:.3s;}
+.mob-menu{display:none;position:fixed;inset:56px 0 0;background:var(--bg);z-index:498;padding:40px 32px;flex-direction:column;gap:28px;border-top:1px solid var(--line);}
+.mob-menu.open{display:flex;}
+.mob-menu a{font-size:1.6rem;font-family:var(--serif);color:var(--text);text-decoration:none;}
+
+/* sections */
+section{padding:100px 48px;}
+.tag{display:inline-block;font-size:.67rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--text3);margin-bottom:20px;}
+.tag::before{content:'— ';}
+h1{font-family:var(--serif);font-size:clamp(3rem,6vw,5.5rem);font-weight:400;line-height:1.05;letter-spacing:-.02em;color:var(--text);}
+h2{font-family:var(--serif);font-size:clamp(2rem,4vw,3.2rem);font-weight:400;line-height:1.1;letter-spacing:-.02em;color:var(--text);}
+p{color:var(--text2);line-height:1.75;}
+hr{border:none;border-top:1px solid var(--line);}
+
+/* buttons */
+.btn-main{font-size:.74rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:.68rem 1.6rem;border-radius:2px;background:var(--text);color:var(--bg);text-decoration:none;border:none;cursor:none;transition:background .2s;display:inline-block;}
+.btn-main:hover{background:var(--dot);}
+.btn-outline{font-size:.74rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:.68rem 1.6rem;border-radius:2px;background:transparent;color:var(--text2);text-decoration:none;border:1px solid var(--line2);cursor:none;transition:color .2s,border-color .2s;display:inline-block;}
+.btn-outline:hover{color:var(--text);border-color:var(--text3);}
+
+/* ── HERO ── */
+#hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding-top:56px;border-bottom:1px solid var(--line);}
+.hero-left{padding:80px 48px;border-right:1px solid var(--line);height:100%;display:flex;flex-direction:column;justify-content:center;}
+.hero-right{padding:80px 48px;display:flex;flex-direction:column;justify-content:space-between;height:100%;}
+.hero-eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:32px;}
+.status-dot{width:7px;height:7px;border-radius:50%;background:var(--dot);animation:blink 2.5s ease-in-out infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+.status-text{font-size:.7rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);}
+.hero-tagline{font-size:.88rem;color:var(--text2);max-width:380px;line-height:1.75;margin-top:24px;}
+.hero-tagline em{color:var(--text);font-style:normal;}
+.hero-ctas{display:flex;gap:12px;margin-top:44px;flex-wrap:wrap;}
+.hero-index{font-size:.68rem;color:var(--text3);letter-spacing:.12em;text-transform:uppercase;}
+.hero-services{display:flex;flex-direction:column;margin-top:auto;}
+.svc-row{display:flex;align-items:center;justify-content:space-between;padding:17px 0;border-bottom:1px solid var(--line);font-size:.8rem;color:var(--text2);transition:color .2s;cursor:none;}
+.svc-row:first-child{border-top:1px solid var(--line);}
+.svc-row:hover{color:var(--text);}
+.svc-row:hover .svc-arr{transform:translateX(4px);color:var(--dot);}
+.svc-num{font-size:.64rem;color:var(--text3);}
+.svc-arr{color:var(--text3);font-size:.8rem;transition:transform .2s,color .2s;}
+.hero-stats-row{display:flex;border-top:1px solid var(--line);}
+.hstat{flex:1;padding:22px 0;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:3px;}
+.hstat:last-child{border-right:none;padding-left:22px;}
+.hstat:not(:first-child){padding-left:22px;}
+.hstat-n{font-family:var(--serif);font-size:2rem;color:var(--text);line-height:1;}
+.hstat-l{font-size:.65rem;color:var(--text3);letter-spacing:.1em;text-transform:uppercase;}
+
+/* ── CHARACTER ── */
+#character{padding:0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;min-height:460px;}
+.char-left{padding:80px 48px;border-right:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;gap:22px;}
+.char-right{display:flex;align-items:center;justify-content:center;padding:60px;position:relative;overflow:hidden;background:var(--bg1);}
+.char-right::before{content:'';position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:32px 32px;mask-image:radial-gradient(ellipse 70% 70% at 50% 50%,black,transparent);}
+.char-desc{font-size:.87rem;color:var(--text2);line-height:1.8;max-width:380px;}
+.char-skills{display:flex;flex-wrap:wrap;gap:7px;}
+.sk-tag{font-size:.66rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:.28rem .72rem;border:1px solid var(--line2);border-radius:2px;color:var(--text3);transition:color .2s,border-color .2s;}
+.sk-tag:hover{color:var(--text);border-color:var(--text3);}
+.fig-wrap{position:relative;width:190px;height:270px;animation:floatFig 5s ease-in-out infinite;}
+@keyframes floatFig{0%,100%{transform:translateY(0)}50%{transform:translateY(-11px)}}
+
+/* ── ABOUT ── */
+#about{border-bottom:1px solid var(--line);display:grid;grid-template-columns:260px 1fr;gap:80px;align-items:start;}
+.about-side{}
+.about-meta{display:flex;flex-direction:column;gap:22px;margin-top:28px;}
+.meta-item{display:flex;flex-direction:column;gap:3px;}
+.meta-label{font-size:.63rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--text3);}
+.meta-val{font-size:.83rem;color:var(--text2);}
+.about-body{display:flex;flex-direction:column;gap:28px;}
+.about-body p{font-size:.95rem;max-width:600px;}
+.af-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:2px;overflow:hidden;}
+.af{background:var(--bg);padding:26px 22px;transition:background .2s;}
+.af:hover{background:var(--bg2);}
+.af-num{font-family:var(--serif);font-size:1.5rem;color:var(--dot);margin-bottom:10px;}
+.af-title{font-size:.8rem;font-weight:600;color:var(--text);margin-bottom:5px;}
+.af-desc{font-size:.76rem;color:var(--text3);line-height:1.6;}
+
+/* ── PROJECTS ── */
+#projects{padding:0;border-bottom:1px solid var(--line);}
+.proj-head{display:flex;align-items:baseline;justify-content:space-between;padding:48px 48px 40px;border-bottom:1px solid var(--line);}
+.proj-count{font-size:.74rem;color:var(--text3);}
+.proj-list{display:flex;flex-direction:column;}
+.proj-item{display:grid;grid-template-columns:56px 1fr 1fr auto;align-items:center;padding:30px 48px;border-bottom:1px solid var(--line);transition:background .2s;cursor:none;}
+.proj-item:hover{background:var(--bg1);}
+.proj-item:last-child{border-bottom:none;}
+.proj-num{font-size:.68rem;color:var(--text3);}
+.proj-info{display:flex;flex-direction:column;gap:3px;}
+.proj-name{font-family:var(--serif);font-size:1.2rem;color:var(--text);}
+.proj-cat{font-size:.65rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--text3);}
+.proj-desc{font-size:.78rem;color:var(--text2);max-width:360px;line-height:1.65;padding-right:28px;}
+.proj-actions{display:flex;gap:8px;opacity:0;transition:opacity .2s;}
+.proj-item:hover .proj-actions{opacity:1;}
+.pb{font-size:.67rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:.38rem .88rem;border-radius:2px;text-decoration:none;cursor:none;transition:.2s;}
+.pb-fill{background:var(--text);color:var(--bg);}
+.pb-fill:hover{background:var(--dot);}
+.pb-line{border:1px solid var(--line2);color:var(--text2);}
+.pb-line:hover{border-color:var(--text3);color:var(--text);}
+
+/* project preview */
+.proj-preview{position:fixed;right:48px;bottom:80px;z-index:400;width:270px;height:172px;border-radius:3px;overflow:hidden;pointer-events:none;opacity:0;transform:translateY(10px) scale(.97);transition:opacity .22s,transform .22s;border:1px solid var(--line2);}
+.proj-preview.show{opacity:1;transform:translateY(0) scale(1);}
+.pp-inner{width:100%;height:100%;display:flex;align-items:center;justify-content:center;}
+.pp-cafe {background:linear-gradient(135deg,#1c0e06,#3b1e0c);}
+.pp-ecom {background:linear-gradient(135deg,#06091c,#0c133b);}
+.pp-reale{background:linear-gradient(135deg,#060e06,#0d1f0d);}
+.pp-gym  {background:linear-gradient(135deg,#1c0606,#3b0c0c);}
+.mini-b{width:82%;background:rgba(0,0,0,.5);border-radius:4px;border:1px solid rgba(255,255,255,.07);overflow:hidden;}
+.mini-bar{height:15px;background:rgba(255,255,255,.05);display:flex;align-items:center;padding:0 6px;gap:4px;}
+.md{width:5px;height:5px;border-radius:50%;}
+.md1{background:#ff5f57;opacity:.6}.md2{background:#febc2e;opacity:.6}.md3{background:#28c840;opacity:.6}
+.mini-screen{height:76px;padding:6px;display:flex;flex-direction:column;gap:4px;}
+.ms-h{height:30px;border-radius:2px;opacity:.55;}
+.ms-r{display:flex;gap:4px;height:11px;}
+.ms-b{border-radius:2px;background:rgba(255,255,255,.06);flex:1;}
+.cafe-h {background:linear-gradient(90deg,rgba(200,120,40,.5),rgba(140,60,10,.5));}
+.ecom-h {background:linear-gradient(90deg,rgba(30,100,220,.5),rgba(10,50,160,.5));}
+.reale-h{background:linear-gradient(90deg,rgba(40,160,40,.5),rgba(15,100,15,.5));}
+.gym-h  {background:linear-gradient(90deg,rgba(200,20,20,.5),rgba(120,5,5,.5));}
+
+/* ── WHY ── */
+#why{border-bottom:1px solid var(--line);display:grid;grid-template-columns:260px 1fr;gap:80px;align-items:start;}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:2px;overflow:hidden;}
+.why-card{background:var(--bg);padding:28px 24px;display:flex;flex-direction:column;gap:10px;transition:background .2s;}
+.why-card:hover{background:var(--bg2);}
+.why-icon{font-size:1rem;margin-bottom:2px;}
+.why-title{font-size:.82rem;font-weight:600;color:var(--text);}
+.why-desc{font-size:.76rem;color:var(--text3);line-height:1.65;}
+
+/* ── CONTACT ── */
+#contact{padding:0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;min-height:380px;}
+.contact-left{padding:80px 48px;border-right:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;}
+.contact-right{padding:80px 48px;display:flex;flex-direction:column;justify-content:center;}
+.contact-big{font-family:var(--serif);font-size:clamp(1.4rem,2.8vw,2.2rem);color:var(--text);line-height:1.3;font-weight:400;margin-bottom:22px;}
+.contact-sub{font-size:.86rem;color:var(--text2);max-width:360px;line-height:1.75;}
+.cl{display:flex;align-items:center;justify-content:space-between;padding:20px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--text2);font-size:.83rem;transition:color .2s;}
+.cl:first-child{border-top:1px solid var(--line);}
+.cl:hover{color:var(--text);}
+.cl:hover .cl-arr{transform:translateX(4px);color:var(--dot);}
+.cl-label{font-size:.63rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--text3);margin-bottom:2px;}
+.cl-val{font-size:.86rem;}
+.cl-arr{font-size:.78rem;color:var(--text3);transition:transform .2s,color .2s;}
+
+/* footer */
+footer{padding:26px 48px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+.footer-logo{font-family:var(--serif);font-size:.98rem;color:var(--text);}
+.footer-copy{font-size:.68rem;color:var(--text3);}
+.shortcut-hint{font-size:.6rem;color:var(--text3);display:flex;align-items:center;gap:5px;}
+kbd{display:inline-block;padding:.1rem .3rem;border-radius:2px;border:1px solid var(--text3);font-size:.58rem;font-family:var(--sans);color:var(--text3);}
+
+/* scroll reveal */
+.sr{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1);}
+.sr.in{opacity:1;transform:none;}
+.sr.d1{transition-delay:.08s}.sr.d2{transition-delay:.16s}.sr.d3{transition-delay:.24s}
+.sr.d4{transition-delay:.32s}.sr.d5{transition-delay:.4s}
+
+/* ══ ADMIN PANEL ══ */
+#adm-ov{display:none;position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.72);backdrop-filter:blur(8px);align-items:center;justify-content:center;}
+#adm-ov.open{display:flex;}
+#adm{width:min(840px,94vw);max-height:88vh;overflow-y:auto;background:#111113;border:1px solid var(--line2);border-radius:5px;display:flex;flex-direction:column;}
+.adm-top{display:flex;align-items:center;justify-content:space-between;padding:18px 26px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#111113;z-index:1;}
+.adm-title{font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--text2);}
+.adm-badge{font-size:.6rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:.22rem .6rem;border-radius:2px;background:var(--dot-dim);color:var(--dot);border:1px solid rgba(200,245,66,.2);}
+.adm-close{font-size:.7rem;color:var(--text3);cursor:none;background:none;border:none;letter-spacing:.08em;text-transform:uppercase;font-weight:600;transition:color .2s;padding:4px 8px;}
+.adm-close:hover{color:var(--text);}
+.adm-body{padding:26px;display:flex;flex-direction:column;gap:28px;}
+.adm-sec-title{font-size:.63rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--text3);margin-bottom:14px;padding-bottom:9px;border-bottom:1px solid var(--line);}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.field{display:flex;flex-direction:column;gap:5px;}
+.field label{font-size:.62rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--text3);}
+.field input,.field textarea{background:var(--bg);border:1px solid var(--line2);color:var(--text);font-family:var(--sans);font-size:.8rem;padding:.55rem .8rem;border-radius:2px;outline:none;transition:border-color .2s;}
+.field input:focus,.field textarea:focus{border-color:var(--text3);}
+.field textarea{resize:vertical;min-height:76px;}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line);}
+.toggle-row:last-child{border-bottom:none;}
+.tl{font-size:.8rem;color:var(--text2);}
+.ts{font-size:.7rem;color:var(--text3);margin-top:1px;}
+.tog{position:relative;width:34px;height:19px;cursor:none;flex-shrink:0;}
+.tog input{opacity:0;width:0;height:0;}
+.tog-track{position:absolute;inset:0;background:var(--line2);border-radius:10px;transition:background .25s;}
+.tog input:checked~.tog-track{background:var(--dot);}
+.tog-thumb{position:absolute;top:3px;left:3px;width:13px;height:13px;border-radius:50%;background:var(--text);transition:transform .25s;}
+.tog input:checked~.tog-thumb{transform:translateX(15px);background:var(--bg);}
+.pe-row{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);}
+.pe-row:last-child{border-bottom:none;}
+.pe-name{font-size:.8rem;color:var(--text);}
+.vis-btn{font-size:.66rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:.28rem .68rem;border-radius:2px;border:1px solid var(--line2);color:var(--text3);background:transparent;cursor:none;transition:.2s;white-space:nowrap;}
+.vis-btn.on{border-color:var(--dot);color:var(--dot);background:var(--dot-dim);}
+.adm-actions{display:flex;gap:8px;justify-content:flex-end;padding-top:6px;}
+.adm-btn{font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:.5rem 1.2rem;border-radius:2px;cursor:none;transition:.2s;border:none;}
+.ab-save{background:var(--text);color:var(--bg);}
+.ab-save:hover{background:var(--dot);}
+.ab-can{background:transparent;color:var(--text2);border:1px solid var(--line2);}
+.ab-can:hover{color:var(--text);}
+
+/* toast */
+#toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(6px);background:var(--bg2);border:1px solid var(--line2);color:var(--text);padding:.55rem 1.3rem;border-radius:2px;font-size:.76rem;opacity:0;transition:opacity .3s,transform .3s;z-index:3000;pointer-events:none;}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* responsive */
+@media(max-width:900px){
+  section{padding:64px 24px;}
+  nav{padding:0 24px;}
+  .nav-links,.nav-hire{display:none;}
+  .ham{display:flex;}
+  #hero{grid-template-columns:1fr;}
+  .hero-left{padding:72px 24px 40px;border-right:none;border-bottom:1px solid var(--line);}
+  .hero-right{padding:36px 24px 56px;}
+  #character{grid-template-columns:1fr;}
+  .char-left{padding:48px 24px;border-right:none;border-bottom:1px solid var(--line);}
+  .char-right{padding:48px 24px;min-height:280px;}
+  #about{grid-template-columns:1fr;gap:36px;}
+  #why{grid-template-columns:1fr;gap:36px;}
+  #contact{grid-template-columns:1fr;}
+  .contact-left{border-right:none;border-bottom:1px solid var(--line);padding:56px 24px;}
+  .contact-right{padding:48px 24px;}
+  .proj-head{padding:32px 24px 28px;}
+  .proj-item{grid-template-columns:40px 1fr;padding:22px 24px;}
+  .proj-desc,.proj-actions{display:none;}
+  .frow{grid-template-columns:1fr;}
+  footer{padding:22px 24px;}
+  .af-grid{grid-template-columns:1fr;}
+  .why-grid{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:520px){
+  .why-grid{grid-template-columns:1fr;}
+  .hero-stats-row{flex-direction:column;}
+  .hstat{border-right:none;border-bottom:1px solid var(--line);padding:14px 0;}
+}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">Your<span>.</span>Name</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Work</a></li>
+    <li><a href="#why">Services</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a class="nav-hire" href="#contact">Hire Me</a>
+  <div class="ham" id="ham"><span></span><span></span><span></span></div>
+</nav>
+<div class="mob-menu" id="mobMenu">
+  <a href="#about" onclick="closeMob()">About</a>
+  <a href="#projects" onclick="closeMob()">Work</a>
+  <a href="#why" onclick="closeMob()">Services</a>
+  <a href="#contact" onclick="closeMob()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow" id="status-row">
+      <div class="status-dot"></div>
+      <span class="status-text">Available for projects</span>
+    </div>
+    <h1 class="sr">I Design Modern Websites<br><em style="font-style:italic;color:var(--text2);">That Grow Businesses.</em></h1>
+    <p class="hero-tagline sr d1">Crafting <em>premium digital experiences</em> for businesses that want to stand out — built with precision, purpose, and performance.</p>
+    <div class="hero-ctas sr d2">
+      <a href="#projects" class="btn-main">View Work</a>
+      <a href="#contact" class="btn-outline">Hire Me →</a>
+    </div>
+    <div class="hero-stats-row sr d3">
+      <div class="hstat"><span class="hstat-n" data-target="50" data-suffix="+">0+</span><span class="hstat-l">Projects</span></div>
+      <div class="hstat"><span class="hstat-n" data-target="100" data-suffix="%">0%</span><span class="hstat-l">Satisfaction</span></div>
+      <div class="hstat"><span class="hstat-n">5★</span><span class="hstat-l">Rating</span></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <span class="hero-index sr">Web Design Studio — 2025</span>
+    <div class="hero-services sr d1">
+      <div class="svc-row"><span>UI / UX Design</span><span class="svc-num">01</span><span class="svc-arr">→</span></div>
+      <div class="svc-row"><span>Business Websites</span><span class="svc-num">02</span><span class="svc-arr">→</span></div>
+      <div class="svc-row"><span>E-Commerce Stores</span><span class="svc-num">03</span><span class="svc-arr">→</span></div>
+      <div class="svc-row"><span>Landing Pages</span><span class="svc-num">04</span><span class="svc-arr">→</span></div>
+      <div class="svc-row"><span>SEO &amp; Performance</span><span class="svc-num">05</span><span class="svc-arr">→</span></div>
+    </div>
+    <div></div>
+  </div>
+</section>
+
+<!-- CHARACTER -->
+<div id="character">
+  <div class="char-left">
+    <span class="tag sr">The Person Behind the Work</span>
+    <h2 class="sr d1">Designed with intention.<br>Built with care.</h2>
+    <p class="char-desc sr d2">I combine design thinking with technical craft to build websites that feel intentional — every spacing decision, color choice, and interaction is considered. Not just beautiful, but effective.</p>
+    <div class="char-skills sr d3">
+      <span class="sk-tag">Figma</span>
+      <span class="sk-tag">HTML / CSS</span>
+      <span class="sk-tag">JavaScript</span>
+      <span class="sk-tag">React</span>
+      <span class="sk-tag">WordPress</span>
+      <span class="sk-tag">Webflow</span>
+    </div>
+  </div>
+  <div class="char-right">
+    <div class="fig-wrap">
+      <svg viewBox="0 0 190 270" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;">
+        <defs>
+          <linearGradient id="fg1" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#e8e8e6" stop-opacity="0.85"/>
+            <stop offset="100%" stop-color="#e8e8e6" stop-opacity="0.18"/>
+          </linearGradient>
+        </defs>
+        <ellipse cx="95" cy="256" rx="56" ry="7" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+        <rect x="77" y="188" width="11" height="64" rx="5.5" fill="url(#fg1)"/>
+        <rect x="101" y="188" width="11" height="64" rx="5.5" fill="url(#fg1)"/>
+        <rect x="64" y="106" width="62" height="87" rx="15" fill="rgba(232,232,230,0.07)" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+        <line x1="76" y1="126" x2="114" y2="126" stroke="rgba(200,245,66,0.35)" stroke-width="1.5"/>
+        <line x1="76" y1="135" x2="104" y2="135" stroke="rgba(200,245,66,0.18)" stroke-width="1"/>
+        <line x1="76" y1="144" x2="108" y2="144" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+        <line x1="76" y1="153" x2="96" y2="153" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+        <rect x="42" y="111" width="24" height="9" rx="4.5" fill="rgba(232,232,230,0.15)"/>
+        <rect x="124" y="111" width="24" height="9" rx="4.5" fill="rgba(232,232,230,0.15)"/>
+        <circle cx="42" cy="127" r="8" fill="rgba(232,232,230,0.1)" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+        <circle cx="148" cy="127" r="8" fill="rgba(232,232,230,0.1)" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+        <rect x="84" y="92" width="22" height="17" rx="7" fill="rgba(232,232,230,0.08)"/>
+        <rect x="57" y="26" width="76" height="72" rx="22" fill="rgba(232,232,230,0.06)" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+        <rect x="67" y="39" width="56" height="27" rx="7" fill="rgba(200,245,66,0.05)" stroke="rgba(200,245,66,0.18)" stroke-width="1"/>
+        <rect x="74" y="48" width="15" height="5" rx="2.5" fill="rgba(255,255,255,0.5)"/>
+        <rect x="101" y="48" width="15" height="5" rx="2.5" fill="rgba(255,255,255,0.5)"/>
+        <path d="M79 71 Q95 78 111 71" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+        <line x1="95" y1="26" x2="95" y2="12" stroke="rgba(255,255,255,0.18)" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="95" cy="9" r="3.5" fill="none" stroke="rgba(200,245,66,0.55)" stroke-width="1.5"/>
+        <circle cx="95" cy="9" r="1.5" fill="rgba(200,245,66,0.75)"/>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-side sr">
+    <span class="tag">About</span>
+    <div class="about-meta">
+      <div class="meta-item"><span class="meta-label">Based in</span><span class="meta-val" id="a-loc-disp">India — Remote Worldwide</span></div>
+      <div class="meta-item"><span class="meta-label">Speciality</span><span class="meta-val">Business Websites</span></div>
+      <div class="meta-item"><span class="meta-label">Experience</span><span class="meta-val" id="a-exp-disp">3+ Years</span></div>
+      <div class="meta-item"><span class="meta-label">Stack</span><span class="meta-val">HTML · CSS · JS · React · Figma</span></div>
+    </div>
+  </div>
+  <div class="about-body">
+    <h2 class="sr">I build websites that work as hard as you do.</h2>
+    <p class="sr d1" id="about-p1">I'm a web designer and developer focused on helping businesses make a strong first impression online. I care deeply about the details — the spacing, the hierarchy, the way a page feels when you scroll it. That precision is what separates a mediocre website from one that converts.</p>
+    <p class="sr d2">Every project I take on is treated as a real business problem, not just a design exercise. The goal is always the same: more leads, stronger brand, better results.</p>
+    <div class="af-grid sr d3">
+      <div class="af"><div class="af-num">01</div><div class="af-title">Speed-Optimized</div><div class="af-desc">Sub-2s load times and clean code for Google and your users.</div></div>
+      <div class="af"><div class="af-num">02</div><div class="af-title">Mobile First</div><div class="af-desc">Looks and works flawlessly on every device and screen size.</div></div>
+      <div class="af"><div class="af-num">03</div><div class="af-title">Conversion-Focused</div><div class="af-desc">Layouts structured around getting you more enquiries and sales.</div></div>
+      <div class="af"><div class="af-num">04</div><div class="af-title">Clean Delivery</div><div class="af-desc">Organized files, documented code, on-time every time.</div></div>
+    </div>
+  </div>
+</section>
+
+<hr>
+
+<!-- PROJECTS -->
+<section id="projects" style="padding:0">
+  <div class="proj-head">
+    <div>
+      <span class="tag sr">Selected Work</span>
+      <h2 class="sr d1">Projects</h2>
+    </div>
+    <span class="proj-count sr d2" id="proj-count-label">04 Projects</span>
+  </div>
+  <div class="proj-list">
+    <div class="proj-item sr" data-preview="cafe">
+      <span class="proj-num">01</span>
+      <div class="proj-info"><span class="proj-name" id="pname-cafe">Brewed Bliss Cafe</span><span class="proj-cat">Cafe &amp; Restaurant</span></div>
+      <p class="proj-desc">Warm, inviting cafe site with online menu, reservations, and a design that makes customers crave a visit before they walk in.</p>
+      <div class="proj-actions"><a href="#" class="pb pb-fill" id="pdemo-cafe">Live Demo</a><a href="#" class="pb pb-line">View Design</a></div>
+    </div>
+    <div class="proj-item sr d1" data-preview="ecom">
+      <span class="proj-num">02</span>
+      <div class="proj-info"><span class="proj-name" id="pname-ecom">ShopElite Store</span><span class="proj-cat">E-Commerce</span></div>
+      <p class="proj-desc">Full-featured online store with product listings, cart, and checkout optimized for conversions and building trust.</p>
+      <div class="proj-actions"><a href="#" class="pb pb-fill" id="pdemo-ecom">Live Demo</a><a href="#" class="pb pb-line">View Design</a></div>
+    </div>
+    <div class="proj-item sr d2" data-preview="reale">
+      <span class="proj-num">03</span>
+      <div class="proj-info"><span class="proj-name" id="pname-reale">Prestige Properties</span><span class="proj-cat">Real Estate</span></div>
+      <p class="proj-desc">Luxury real estate platform with property listings, search filters, and lead capture to close high-value deals.</p>
+      <div class="proj-actions"><a href="#" class="pb pb-fill" id="pdemo-reale">Live Demo</a><a href="#" class="pb pb-line">View Design</a></div>
+    </div>
+    <div class="proj-item sr d3" data-preview="gym">
+      <span class="proj-num">04</span>
+      <div class="proj-info"><span class="proj-name" id="pname-gym">Iron Forge Gym</span><span class="proj-cat">Fitness &amp; Gym</span></div>
+      <p class="proj-desc">High-energy gym site with class schedules, membership plans, and a design that drives sign-ups.</p>
+      <div class="proj-actions"><a href="#" class="pb pb-fill" id="pdemo-gym">Live Demo</a><a href="#" class="pb pb-line">View Design</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- preview float -->
+<div class="proj-preview" id="pp">
+  <div class="pp-inner pp-cafe" id="pp-inner">
+    <div class="mini-b">
+      <div class="mini-bar"><div class="md md1"></div><div class="md md2"></div><div class="md md3"></div></div>
+      <div class="mini-screen">
+        <div class="ms-h cafe-h" id="pp-hero"></div>
+        <div class="ms-r"><div class="ms-b"></div><div class="ms-b" style="flex:0 0 28%"></div></div>
+        <div class="ms-r"><div class="ms-b" style="flex:0 0 18%"></div><div class="ms-b"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr>
+
+<!-- WHY -->
+<section id="why">
+  <div class="about-side sr">
+    <span class="tag">Services</span>
+    <p style="margin-top:14px;font-size:.84rem;color:var(--text2);line-height:1.75;">Everything your business needs from a website, delivered with consistency and care.</p>
+  </div>
+  <div>
+    <h2 class="sr d1" style="margin-bottom:28px">Why work with me</h2>
+    <div class="why-grid sr d2">
+      <div class="why-card"><div class="why-icon">⚡</div><div class="why-title">Fast Delivery</div><p class="why-desc">Clear timelines, prompt communication, and delivery on time every time.</p></div>
+      <div class="why-card"><div class="why-icon">◻</div><div class="why-title">Modern UI / UX</div><p class="why-desc">Thoughtful layouts and clean interfaces your clients will trust instantly.</p></div>
+      <div class="why-card"><div class="why-icon">▣</div><div class="why-title">Mobile Responsive</div><p class="why-desc">Every site looks sharp and works perfectly on all devices.</p></div>
+      <div class="why-card"><div class="why-icon">◈</div><div class="why-title">SEO Friendly</div><p class="why-desc">Semantic HTML, fast load times, and proper structure for Google.</p></div>
+      <div class="why-card"><div class="why-icon">◎</div><div class="why-title">Business-Focused</div><p class="why-desc">Every decision is tied to your goals — leads, sales, brand authority.</p></div>
+      <div class="why-card"><div class="why-icon">▷</div><div class="why-title">Smooth Performance</div><p class="why-desc">Optimized assets and clean code for fast, fluid experiences.</p></div>
+    </div>
+  </div>
+</section>
+
+<hr>
+
+<!-- CONTACT -->
+<section id="contact" style="padding:0">
+  <div class="contact-left">
+    <div>
+      <span class="tag sr">Contact</span>
+      <p class="contact-big sr d1">Have a project in mind?<br>Let's talk.</p>
+      <p class="contact-sub sr d2">I'm always open to discussing new projects, creative work, or ways I can help your business grow online.</p>
+    </div>
+    <a href="mailto:hello@yourname.com" class="btn-main sr d3" style="align-self:flex-start;margin-top:32px">Send a Message</a>
+  </div>
+  <div class="contact-right">
+    <a href="mailto:hello@yourname.com" class="cl sr" id="cl-email">
+      <div><div class="cl-label">Email</div><div class="cl-val" id="disp-email">hello@yourname.com</div></div>
+      <span class="cl-arr">→</span>
+    </a>
+    <a href="https://instagram.com" target="_blank" class="cl sr d1" id="cl-insta">
+      <div><div class="cl-label">Instagram</div><div class="cl-val" id="disp-insta">@yourhandle</div></div>
+      <span class="cl-arr">→</span>
+    </a>
+    <a href="https://wa.me/911234567890" target="_blank" class="cl sr d2" id="cl-wa">
+      <div><div class="cl-label">WhatsApp</div><div class="cl-val" id="disp-wa">+91 12345 67890</div></div>
+      <span class="cl-arr">→</span>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">Your<span style="color:var(--dot)">.</span>Name</span>
+  <span class="footer-copy">© 2025 — Web Designer &amp; Developer</span>
+  <div class="shortcut-hint">Admin <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd></div>
+</footer>
+
+<!-- ══ ADMIN PANEL ══ -->
+<div id="adm-ov">
+  <div id="adm">
+    <div class="adm-top">
+      <div style="display:flex;align-items:center;gap:12px">
+        <span class="adm-title">Admin Panel</span>
+        <span class="adm-badge">Unlocked</span>
+      </div>
+      <button class="adm-close" onclick="closeAdmin()">✕ Close</button>
+    </div>
+    <div class="adm-body">
+
+      <!-- Identity -->
+      <div>
+        <div class="adm-sec-title">Identity</div>
+        <div class="frow">
+          <div class="field"><label>Display Name</label><input type="text" id="a-name" value="YourName"/></div>
+          <div class="field"><label>Role / Tagline</label><input type="text" id="a-role" value="Web Designer & Developer"/></div>
+        </div>
+        <div class="frow" style="margin-top:9px">
+          <div class="field"><label>Location</label><input type="text" id="a-location" value="India — Remote Worldwide"/></div>
+          <div class="field"><label>Years Experience</label><input type="text" id="a-exp" value="3+ Years"/></div>
+        </div>
+      </div>
+
+      <!-- Contact -->
+      <div>
+        <div class="adm-sec-title">Contact Details</div>
+        <div class="frow">
+          <div class="field"><label>Email</label><input type="email" id="a-email" value="hello@yourname.com"/></div>
+          <div class="field"><label>WhatsApp Number</label><input type="text" id="a-wa" value="+91 12345 67890"/></div>
+        </div>
+        <div class="frow" style="margin-top:9px">
+          <div class="field"><label>Instagram Handle</label><input type="text" id="a-insta" value="@yourhandle"/></div>
+          <div class="field"><label>Instagram URL</label><input type="text" id="a-insta-url" value="https://instagram.com"/></div>
+        </div>
+      </div>
+
+      <!-- Projects -->
+      <div>
+        <div class="adm-sec-title">Project Links &amp; Visibility</div>
+        <div class="pe-row">
+          <span class="pe-name">Brewed Bliss Cafe</span>
+          <div class="field"><input type="text" id="url-cafe" value="#" placeholder="https://..."/></div>
+          <button class="vis-btn on" id="vis-cafe" onclick="toggleVis('cafe')">Visible</button>
+        </div>
+        <div class="pe-row">
+          <span class="pe-name">ShopElite Store</span>
+          <div class="field"><input type="text" id="url-ecom" value="#" placeholder="https://..."/></div>
+          <button class="vis-btn on" id="vis-ecom" onclick="toggleVis('ecom')">Visible</button>
+        </div>
+        <div class="pe-row">
+          <span class="pe-name">Prestige Properties</span>
+          <div class="field"><input type="text" id="url-reale" value="#" placeholder="https://..."/></div>
+          <button class="vis-btn on" id="vis-reale" onclick="toggleVis('reale')">Visible</button>
+        </div>
+        <div class="pe-row">
+          <span class="pe-name">Iron Forge Gym</span>
+          <div class="field"><input type="text" id="url-gym" value="#" placeholder="https://..."/></div>
+          <button class="vis-btn on" id="vis-gym" onclick="toggleVis('gym')">Visible</button>
+        </div>
+      </div>
+
+      <!-- Settings -->
+      <div>
+        <div class="adm-sec-title">Site Settings</div>
+        <div class="toggle-row">
+          <div><div class="tl">Show "Available for projects" badge</div><div class="ts">Green dot in hero section</div></div>
+          <label class="tog"><input type="checkbox" id="t-status" checked><div class="tog-track"></div><div class="tog-thumb"></div></label>
+        </div>
+        <div class="toggle-row">
+          <div><div class="tl">Enable project hover previews</div><div class="ts">Mini screenshot on row hover</div></div>
+          <label class="tog"><input type="checkbox" id="t-preview" checked><div class="tog-track"></div><div class="tog-thumb"></div></label>
+        </div>
+        <div class="toggle-row">
+          <div><div class="tl">Show project count label</div><div class="ts">"04 Projects" in header</div></div>
+          <label class="tog"><input type="checkbox" id="t-pcount" checked><div class="tog-track"></div><div class="tog-thumb"></div></label>
+        </div>
+        <div class="toggle-row">
+          <div><div class="tl">Maintenance mode</div><div class="ts">Blurs all public sections (preview only)</div></div>
+          <label class="tog"><input type="checkbox" id="t-maint"><div class="tog-track"></div><div class="tog-thumb"></div></label>
+        </div>
+      </div>
+
+      <!-- About text -->
+      <div>
+        <div class="adm-sec-title">About Paragraph</div>
+        <div class="field">
+          <label>Paragraph 1</label>
+          <textarea id="a-about1">I'm a web designer and developer focused on helping businesses make a strong first impression online. I care deeply about the details — the spacing, the hierarchy, the way a page feels when you scroll it. That precision is what separates a mediocre website from one that converts.</textarea>
+        </div>
+      </div>
+
+      <div class="adm-actions">
+        <button class="adm-btn ab-can" onclick="closeAdmin()">Cancel</button>
+        <button class="adm-btn ab-save" onclick="applyAdmin()">Save Changes</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast">Changes saved.</div>
+
+<script>
+/* CURSOR */
+const cur=document.getElementById('cur');
+document.addEventListener('mousemove',e=>{cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';});
+document.addEventListener('mouseover',e=>{if(e.target.closest('a,button,.proj-item,.svc-row'))cur.classList.add('big');});
+document.addEventListener('mouseout', e=>{if(e.target.closest('a,button,.proj-item,.svc-row'))cur.classList.remove('big');});
+
+/* NAV */
+const nb=document.getElementById('navbar');
+window.addEventListener('scroll',()=>nb.classList.toggle('stuck',scrollY>40),{passive:true});
+
+/* HAMBURGER */
+let mo=false;
+document.getElementById('ham').addEventListener('click',()=>{mo=!mo;document.getElementById('mobMenu').classList.toggle('open',mo);});
+function closeMob(){mo=false;document.getElementById('mobMenu').classList.remove('open');}
+
+/* SCROLL REVEAL */
+const sro=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');sro.unobserve(e.target);}});},{threshold:.1});
+document.querySelectorAll('.sr').forEach(el=>sro.observe(el));
+
+/* COUNT UP */
+const cro=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(!e.isIntersecting)return;
+    const el=e.target,target=+el.dataset.target,suf=el.dataset.suffix||'';
+    let st;
+    const step=ts=>{if(!st)st=ts;const p=Math.min((ts-st)/1600,1);el.textContent=Math.floor((1-Math.pow(1-p,3))*target)+suf;if(p<1)requestAnimationFrame(step);};
+    requestAnimationFrame(step);cro.unobserve(el);
+  });
+},{threshold:.5});
+document.querySelectorAll('[data-target]').forEach(el=>cro.observe(el));
+
+/* PROJECT PREVIEWS */
+const pp=document.getElementById('pp'),ppi=document.getElementById('pp-inner'),pph=document.getElementById('pp-hero');
+const pmap={cafe:['pp-cafe','cafe-h'],ecom:['pp-ecom','ecom-h'],reale:['pp-reale','reale-h'],gym:['pp-gym','gym-h']};
+let previewOn=true;
+document.querySelectorAll('.proj-item').forEach(r=>{
+  r.addEventListener('mouseenter',()=>{
+    if(!previewOn)return;
+    const k=r.dataset.preview;if(!k)return;
+    ppi.className='pp-inner '+pmap[k][0];
+    pph.className='ms-h '+pmap[k][1];
+    pp.classList.add('show');
+  });
+  r.addEventListener('mouseleave',()=>pp.classList.remove('show'));
+});
+
+/* SMOOTH SCROLL */
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'});}});
+});
+
+/* ═══ ADMIN ═══ */
+const admOv=document.getElementById('adm-ov');
+document.addEventListener('keydown',e=>{
+  if(e.ctrlKey&&e.shiftKey&&e.key==='A'){e.preventDefault();openAdmin();}
+  if(e.key==='Escape'&&admOv.classList.contains('open'))closeAdmin();
+});
+admOv.addEventListener('click',e=>{if(e.target===admOv)closeAdmin();});
+function openAdmin(){admOv.classList.add('open');document.body.style.overflow='hidden';}
+function closeAdmin(){admOv.classList.remove('open');document.body.style.overflow='';}
+
+const visState={cafe:true,ecom:true,reale:true,gym:true};
+function toggleVis(k){
+  visState[k]=!visState[k];
+  const btn=document.getElementById('vis-'+k);
+  btn.classList.toggle('on',visState[k]);
+  btn.textContent=visState[k]?'Visible':'Hidden';
+}
+
+function applyAdmin(){
+  // name
+  const name=document.getElementById('a-name').value;
+  document.querySelectorAll('.nav-logo,.footer-logo').forEach(el=>{el.innerHTML=name+'<span style="color:var(--dot)">.</span>';});
+
+  // contact
+  const email=document.getElementById('a-email').value;
+  document.getElementById('disp-email').textContent=email;
+  document.getElementById('cl-email').href='mailto:'+email;
+  document.querySelector('a.btn-main[href^="mailto"]') && (document.querySelector('a.btn-main[href^="mailto"]').href='mailto:'+email);
+
+  const wa=document.getElementById('a-wa').value;
+  document.getElementById('disp-wa').textContent=wa;
+  document.getElementById('cl-wa').href='https://wa.me/'+wa.replace(/\D/g,'');
+
+  const insta=document.getElementById('a-insta').value;
+  const instaUrl=document.getElementById('a-insta-url').value;
+  document.getElementById('disp-insta').textContent=insta;
+  document.getElementById('cl-insta').href=instaUrl;
+
+  // location + exp
+  document.getElementById('a-loc-disp').textContent=document.getElementById('a-location').value;
+  document.getElementById('a-exp-disp').textContent=document.getElementById('a-exp').value;
+
+  // project urls + visibility
+  ['cafe','ecom','reale','gym'].forEach(k=>{
+    const url=document.getElementById('url-'+k).value;
+    if(url)document.getElementById('pdemo-'+k).href=url;
+    const row=document.querySelector(`.proj-item[data-preview="${k}"]`);
+    if(row)row.style.display=visState[k]?'':'none';
+  });
+
+  // count visible
+  const visible=['cafe','ecom','reale','gym'].filter(k=>visState[k]).length;
+  document.getElementById('proj-count-label').textContent=String(visible).padStart(2,'0')+' Project'+(visible!==1?'s':'');
+
+  // toggles
+  document.getElementById('status-row').style.display=document.getElementById('t-status').checked?'flex':'none';
+  previewOn=document.getElementById('t-preview').checked;
+  document.getElementById('proj-count-label').style.display=document.getElementById('t-pcount').checked?'':'none';
+
+  // maintenance
+  const maint=document.getElementById('t-maint').checked;
+  document.querySelectorAll('section,footer,#character').forEach(s=>{s.style.filter=maint?'blur(5px) brightness(0.6)':'';});
+
+  // about
+  document.getElementById('about-p1').textContent=document.getElementById('a-about1').value;
+
+  showToast('Changes applied.');
+  closeAdmin();
+}
+
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2600);
+}
+</script>
+</body>
+</html>
